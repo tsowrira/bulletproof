@@ -3607,7 +3607,7 @@ body.focus .day-jump{background:#1d1d23;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 function _asObj(v){ return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
 function _asArr(v){ return Array.isArray(v) ? v.filter(function(x){ return x && typeof x === 'object'; }) : []; }
 // storage that never throws: falls back to memory when the browser blocks it
-var APP_V = '2026-11-23.12';
+var APP_V = '2026-12-01.1';
 // if anything in this file throws at load, the page would half-build with no number rows; keep the error and rebuild what we can
 var _lastErr = null;
 window.addEventListener('error', function(ev){ var m = (ev.message || 'error') + (ev.lineno ? ' @' + ev.lineno : ''); _lastErr = m; try { localStorage.setItem('bp-err', m); } catch(e){}
@@ -5460,7 +5460,7 @@ function _paintPatterns(slow){
  Object.keys(h).forEach(function(k){ var arr = _asArr(h[k]).filter(function(e){ return e && e.d && e.r > 0; }), a = PT_AREA[SLOT[k.replace(/~b$/, '')]];
   if (a) arr.forEach(function(e){ var o = area[a] = area[a] || { n:0, dots:[], days:{} }; o.days[e.d] = 1;
    if (ago(e.d) < 28 && ago(e.d) >= 0){ var n = Array.isArray(e.s) && e.s.length ? e.s.length : 1; o.n += n; for (var q = 0; q < n; q++) o.dots.push([e.d, (byD[e.d] || {}).day]); } });
-  if (arr.length > 1 && !/#\d+$/.test(k)){ var f = arr[0], l = arr[arr.length - 1], s0 = _score(f), nm = _ptName(k); if (s0 > 0 && nm) lifts.push({ nm:nm, p:(_score(l) - s0) / s0, a:_fmt(f), b:_fmt(l) }); } });
+  if (arr.length > 1 && !/#\d+$/.test(k)){ var f = arr[0], l = arr[arr.length - 1], s0 = _score(f), nm = _ptName(k); if (s0 > 0 && nm) lifts.push({ nm:nm, p:(k === 'd3e7' ? (f.w > 0 ? (f.w - l.w) / f.w : 0) : (_score(l) - s0) / s0), a:_fmt(f), b:_fmt(l) }); } });
  var fmt1 = function(v){ return (Math.round(v * 10) / 10).toString(); };
  var rows = Object.keys(area).filter(function(k){ return area[k].n > 0; }).map(function(k){ return [k, area[k]]; }).sort(function(a, b){ return b[1].n - a[1].n; });
  var out = '<div class="pt' + (anim ? ' go' : '') + (slow ? ' slow' : '') + '"><div class="pt-h">Patterns</div><p class="pt-lead"><b>' + r4.length + ' session' + (r4.length === 1 ? '' : 's') + '</b> in the last 4 weeks' + (med ? ', about <b>' + med + ' min</b> each' : '') + '.' +
