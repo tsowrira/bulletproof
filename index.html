@@ -2052,7 +2052,7 @@ body.focus .addex .ax-more button{border-color:transparent;background:#1d1d23}
 @keyframes ptFade{from{opacity:0}}
 .pt-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12px;color:var(--fade)}
 .pt-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.pt-pick{margin:8px 0 0;min-height:18px;font-size:13px;color:var(--txt)}
+.pt-pick{margin:8px 0 0;min-height:18px;font-size:13px;color:var(--txt)}.pt-pick span{display:block;margin-top:3px;color:var(--fade)}
 .pt-tal{max-width:476px}
 @media (min-width:900px){.pt-lead{max-width:none}.pt-g{display:grid;grid-template-columns:minmax(0,460px) minmax(0,476px);column-gap:56px;align-items:start}.pt-b{grid-column:2;grid-row:1 / span 2}}
 .pt-row{display:grid;grid-template-columns:100px 1fr 30px;align-items:center;gap:8px;min-height:30px;padding:3px 8px;margin:0 -8px;border-radius:8px;font-size:12.5px;color:var(--fade);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2160,6 +2160,25 @@ body.focus .day-jump{background:#1d1d23;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 <!-- ════════════════════ DAY 1 · PULL + SQUAT ════════════════════ -->
 <!-- off the menu: kept for swaps, the Add a lift box and your history -->
 <div id="bench" hidden>
+<div class="excard" data-id="d2e-press" data-solo="1" data-bench="d1" data-alt-caveat-t="Elbows Stop at the Bench" data-alt-name="Dumbbell Bench Press — Flat, Neutral Grip" data-alt-tempo="lower 3 · pause 1 · press 2" data-alt-where="Flat bench, two dumbbells, palms facing in, elbows ~45° out." data-alt-sets="S1: 6–8 · S2: stop 1 short" data-alt-cue="Shoulder blades pinned back and down." data-alt-how="1. Lie back with the dumbbells on your thighs, ribs down. 2. Lower 3 counts to elbows level with the bench; pause 1. 3. Press up, short of locked. Dumbbells drift or you shrug: set over." data-alt-caveat="Elbows stop level with the bench, never below. Never lock out." data-alt-prog="Now: Your working dumbbells — S1: 6–8 · S2: stop 1 short | 8 clean: Set 1, when 8 is clean → next dumbbells up">
+<div class="extop">
+ <div class="ex-left"><div class="exname">Chest Press — Machine</div></div>
+ <div class="exmeta"><div class="sets">S1: 6–8 · S2: stop 1 short</div><div class="rest-lbl">90s rest</div><div class="tempo">press 2 · return 3 · pause 1</div></div>
+ <button class="chk" onclick="toggleDone(this)" aria-label="Mark complete">○</button>
+</div>
+<div class="caveat"><div class="caveat-t">Set the Range Stop</div><p><strong>Hands never go behind the chest line.</strong> Set the range stop: no deep stretch. Never lock out.</p></div>
+<div class="band-badge"><div class="band-dot" style="background:#b06bff"></div><span class="band-txt">Chest press machine, handles at mid-chest, range stop set. <strong>No machine? Smith bench, safeties a fist above the chest.</strong></span></div>
+<div class="warmset">Ramp: half weight × 8, then ¾ × 3</div>
+<div class="cue">Shoulder blades pinned back and down.</div>
+<div class="feel"><b>Feel it</b>Chest and the back of the upper arms. The front of the shoulder leading means the seat is too low or the range too deep.</div>
+<div class="setup"><strong>1.</strong> Back and head on the pad, elbows ~45° out. <strong>2.</strong> Press up, stop just short of locked. <strong>3.</strong> Return 3 counts, pause 1, no bounce. Shoulders roll forward: set over.</div>
+<button class="acc-btn" onclick="toggle(this)"><span class="arr">▼</span> Level up</button>
+<div class="prog-wrap"><div class="prog-block">
+ <div class="prog-step"><span class="pn">Now</span><span>Your working weight — S1: 6–8 · S2: stop 1 short</span></div>
+ <div class="prog-step"><span class="pn">8 clean</span><span>Set 1, when 8 is clean → one pin up next time, rebuild from ~6</span></div>
+ <div class="prog-step"><span class="pn">Check</span><span><strong>One pin per jump, only after a quiet next morning</strong></span></div>
+</div></div>
+</div>
 <div class="excard" data-id="d1-hiphike" data-solo="1" data-bench="d5">
 <div class="extop">
  <div class="ex-left"><div class="exname">Hip Hike — Off a Step</div>
@@ -2746,23 +2765,24 @@ body.focus .day-jump{background:#1d1d23;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 </div></div>
 </div>
 
-<div class="excard" data-id="d2e-press" data-ss="A" data-alt-caveat-t="Elbows Stop at the Bench" data-alt-name="Dumbbell Bench Press — Flat, Neutral Grip" data-alt-tempo="lower 3 · pause 1 · press 2" data-alt-where="Flat bench, two dumbbells, palms facing in, elbows ~45° out." data-alt-sets="S1: 6–8 · S2: stop 1 short" data-alt-cue="Shoulder blades pinned back and down." data-alt-how="1. Lie back with the dumbbells on your thighs, ribs down. 2. Lower 3 counts to elbows level with the bench; pause 1. 3. Press up, short of locked. Dumbbells drift or you shrug: set over." data-alt-caveat="Elbows stop level with the bench, never below. Never lock out." data-alt-prog="Now: Your working dumbbells — S1: 6–8 · S2: stop 1 short | 8 clean: Set 1, when 8 is clean → next dumbbells up">
+<div class="excard" data-id="d1-incdb" data-ss="A">
 <div class="extop">
- <div class="ex-left"><div class="ssn">A2</div><div class="exname">Chest Press — Machine</div></div>
- <div class="exmeta"><div class="sets">S1: 6–8 · S2: stop 1 short</div><div class="rest-lbl">90s rest</div><div class="tempo">press 2 · return 3 · pause 1</div></div>
+ <div class="ex-left"><div class="ssn">A2</div><div class="exname">Low Incline Dumbbell Press — Palms In</div>
+ <div class="start-l"><span>Both arms together · log the weight of one dumbbell</span></div></div>
+ <div class="exmeta"><div class="sets">S1: 6–8 · S2: stop 1 short</div><div class="rest-lbl">90s rest</div><div class="tempo">lower 3 · pause 1 · press 2</div></div>
  <button class="chk" onclick="toggleDone(this)" aria-label="Mark complete">○</button>
 </div>
-<div class="caveat"><div class="caveat-t">Set the Range Stop</div><p><strong>Hands never go behind the chest line.</strong> Set the range stop: no deep stretch. Never lock out.</p></div>
-<div class="band-badge"><div class="band-dot" style="background:#b06bff"></div><span class="band-txt">Chest press machine, handles at mid-chest, range stop set. <strong>No machine? Smith bench, safeties a fist above the chest.</strong></span></div>
-<div class="warmset">Ramp: half weight × 8, then ¾ × 3</div>
+<div class="caveat"><div class="caveat-t">Elbows Stop at the Bench</div><p><strong>Elbows never drop below the bench line.</strong> No deep stretch at the bottom, never lock out at the top. Low back keeps its small natural curve: no big arch, hips stay down.</p></div>
+<div class="band-badge"><div class="band-dot" style="background:#b06bff"></div><span class="band-txt">Bench one or two notches up from flat. Two dumbbells, palms facing in, elbows about 45° out.</span></div>
+<div class="warmset">Ramp: half weight × 8</div>
 <div class="cue">Shoulder blades pinned back and down.</div>
-<div class="feel"><b>Feel it</b>Chest and the back of the upper arms. The front of the shoulder leading means the seat is too low or the range too deep.</div>
-<div class="setup"><strong>1.</strong> Back and head on the pad, elbows ~45° out. <strong>2.</strong> Press up, stop just short of locked. <strong>3.</strong> Return 3 counts, pause 1, no bounce. Shoulders roll forward: set over.</div>
+<div class="feel"><b>Feel it</b>Chest, a little higher than on a flat press, and the back of the upper arms. The front of the shoulder leading means the bench is too steep or the range too deep.</div>
+<div class="setup"><strong>1.</strong> Sit with the dumbbells on your thighs, then lie back holding them at your chest. <strong>2.</strong> Lower 3 counts until your elbows are level with the bench; pause 1. <strong>3.</strong> Press up, stop just short of locked. Dumbbells drift or you shrug: set over.</div>
 <button class="acc-btn" onclick="toggle(this)"><span class="arr">▼</span> Level up</button>
 <div class="prog-wrap"><div class="prog-block">
  <div class="prog-step"><span class="pn">Now</span><span>Your working weight — S1: 6–8 · S2: stop 1 short</span></div>
- <div class="prog-step"><span class="pn">8 clean</span><span>Set 1, when 8 is clean → one pin up next time, rebuild from ~6</span></div>
- <div class="prog-step"><span class="pn">Check</span><span><strong>One pin per jump, only after a quiet next morning</strong></span></div>
+ <div class="prog-step"><span class="pn">8 clean</span><span>Set 1, when 8 is clean → the next dumbbells up next time, rebuild from ~6</span></div>
+ <div class="prog-step"><span class="pn">Check</span><span><strong>One jump at a time, only after a quiet next morning</strong></span></div>
 </div></div>
 </div>
 
@@ -3607,7 +3627,7 @@ body.focus .day-jump{background:#1d1d23;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 function _asObj(v){ return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
 function _asArr(v){ return Array.isArray(v) ? v.filter(function(x){ return x && typeof x === 'object'; }) : []; }
 // storage that never throws: falls back to memory when the browser blocks it
-var APP_V = '2026-12-01.1';
+var APP_V = '2026-12-02.1';
 // if anything in this file throws at load, the page would half-build with no number rows; keep the error and rebuild what we can
 var _lastErr = null;
 window.addEventListener('error', function(ev){ var m = (ev.message || 'error') + (ev.lineno ? ' @' + ev.lineno : ''); _lastErr = m; try { localStorage.setItem('bp-err', m); } catch(e){}
@@ -3873,7 +3893,8 @@ function _glide(el){ if (!el) return; var _h = el.previousElementSibling; if (_h
 // a short beep when rest ends — iPhones cannot vibrate from a web page
 var _ac = null;
 function _armAudio(){ if (_ac) return; try { var C = window.AudioContext || window.webkitAudioContext; if (C){ _ac = new C(); } } catch(e){} }
-function _beep(){ if (!_ac) return; try { if (_ac.state !== 'running') _ac.resume(); var t = _ac.currentTime; [0, .18].forEach(function(d, i){ var o = _ac.createOscillator(), g = _ac.createGain(); o.type = 'sine'; o.frequency.value = i ? 1175 : 880; g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.18, t + d + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + .16); o.connect(g); g.connect(_ac.destination); o.start(t + d); o.stop(t + d + .18); }); } catch(e){} }
+function _beep(){ if (!_ac) return; try { if (_ac.state !== 'running') _ac.resume(); var t = _ac.currentTime; [0, .2, .4].forEach(function(d, i){ var o = _ac.createOscillator(), g = _ac.createGain(); o.type = 'triangle'; o.frequency.value = [880, 1175, 1568][i]; g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.7, t + d + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + .2); o.connect(g); g.connect(_ac.destination); o.start(t + d); o.stop(t + d + .22); }); } catch(e){} }
+function _tick(hi){ if (!_ac) return; try { if (_ac.state !== 'running') _ac.resume(); var t = _ac.currentTime, o = _ac.createOscillator(), g = _ac.createGain(); o.type = 'triangle'; o.frequency.value = hi ? 1175 : 520; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + .015); g.gain.exponentialRampToValueAtTime(0.0001, t + (hi ? .3 : .12)); o.connect(g); g.connect(_ac.destination); o.start(t); o.stop(t + .34); } catch(e){} }
 // Hook into toggleDone
 const _origToggleDone = window.toggleDone;
 window.toggleDone = function(btn, early){
@@ -4098,7 +4119,7 @@ function _dow(){ return new Date(Date.now() - DAY_SHIFT_MS).getDay(); }
 // you are actually doing.
 var KEY_LIFTS = {
  d5: [['d1e1', 'your heaviest vertical pull'], ['d4b-legext', 'the week\u2019s quad isolation']],
- d1: [['d2e-press', 'the week\u2019s only horizontal press'], ['d4b1', 'your main glute lift']],
+ d1: [['d1-incdb', 'the week\u2019s only horizontal press'], ['d4b1', 'your main glute lift']],
  d3: [['d3-chin', 'the other loaded chin pattern'], ['d2e2', 'the second side-delt lift']]
 };
 function _weekMath(){
@@ -5108,7 +5129,13 @@ function writeHist(o){ try { store.set('bp-hist', JSON.stringify(o)); } catch(e)
 function _fixRow(){ var h = readHist(), a = _asArr(h.d1e3), hit = 0;
  a.forEach(function(e){ if (e && e.d === '2026-10-07' && Array.isArray(e.s) && e.s.length === 2 && e.s[0][0] === 25 && e.s[1][0] === 30){ e.s = [[33, e.s[0][1]], [38, e.s[1][1]]]; e.w = 38; hit = 1; } });
  if (hit){ h.d1e3 = a; writeHist(h); try { store.set('bp-gh-dirty', String(Date.now())); } catch(e){} } return hit; }
-_fixRow();
+// a lift added by hand that is now a card: its entries move to the card
+function _fixCustom(){ var from = 'x-low-incline-dumbbell-chest-press', h = readHist(), a = _asArr(h[from]), hit = 0;
+ if (a.length){ var b = _asArr(h['d1-incdb']).slice(), seen = {}; b.forEach(function(e){ seen[e.d] = 1; }); a.forEach(function(e){ if (e && e.d && !seen[e.d]) b.push(e); });
+  b.sort(function(x, y){ return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; }); h['d1-incdb'] = b; delete h[from]; writeHist(h); hit = 1; }
+ try { var c = JSON.parse(store.get('bp-custom') || '[]'); if (Array.isArray(c) && c.some(function(x){ return x && x.id === from; })){ store.set('bp-custom', JSON.stringify(c.filter(function(x){ return !x || x.id !== from; }))); hit = 1; } } catch(e){}
+ if (hit){ try { store.set('bp-gh-dirty', String(Date.now())); } catch(e){} } return hit; }
+_fixRow(); _fixCustom();
 function _daysAgo(d){ var n = Math.round((Date.parse(_today()) - Date.parse(d)) / 864e5); return isFinite(n) ? n : 0; }
 function _today(){ var d = new Date(Date.now() - DAY_SHIFT_MS); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
 // units: some machines here are pinned in kg, some in lb — remembered per lift, tap the unit to switch
@@ -5134,7 +5161,7 @@ function _lastBest(arr){
 }
 // tracked lifts only: data-id → first-ever weight (0 = bodyweight, reps only). Everything else is a plain check-off.
 var TRACK = { 'd1e1':5, 'd1e-dip':0, 'd1e3':70, 'd1-pullover':30, 'd3e3':25, 'd3e-abd':70, 'd5e-pistol':0,
- 'd2e-press':50, 'd1e-pld':70, 'd2e1':0, 'd3-sapd':25, 'd3-seatpd':40, 'd4b1':70, 'd4b-legext':70, 'd3-rdl':5, 'd4b-legcurl':50, 'd3-chin':0, 'd4b-calf':0,
+ 'd2e-press':50, 'd1e-pld':70, 'd2e1':0, 'd3-sapd':25, 'd3-seatpd':40, 'd1-incdb':15, 'd4b1':70, 'd4b-legext':70, 'd3-rdl':5, 'd4b-legcurl':50, 'd3-chin':0, 'd4b-calf':0,
  // skill blocks and bodyweight holds — the number that moves is reps or seconds, so they log like any other lift
  'd5e-archer':0, 'd5e1':0, 'd2e-serr':0, 'd1-backext':0, 'd3e-stir':0, 'd3e-splank':0,
  'd3-inccurl':15, 'd3-stcalf':25, 'd3-wrow':50, 'd1-latraise':10, 'd2-sled':0, 'd1-tib':0, 'd2-tib':0, 'd6-crow':0, 'd6-plank':0, 'd6-spin':0, 'd1-adduct':70, 'd3-abdlean':50 };
@@ -5166,8 +5193,13 @@ function _sideNotes(){ var h = readHist();
   if (!side){ sp.textContent = sp.dataset.orig; delete card.dataset.side; return; }
   var other = side === 'left' ? 'right' : 'left'; card.dataset.side = side;
   sp.textContent = side.charAt(0).toUpperCase() + side.slice(1) + ' side first · ' + other + ' matches its ' + m[3] + ' · your note says ' + side + ' is harder'; }); }
+// a note that flags a knee or the low back holds every lift that loads it, until that lift has been done again
+function _areaFlag(id, p){ var L = p[p.length - 1], part = /^(d4b-legext|d4b-legcurl|d3e7|d3e3)/.test(id) ? 'knee' : /^(d3-rdl|d1-backext|d4b1|d2-kick)/.test(id) ? 'back' : '';
+ if (!L || !part) return ''; var re = part === 'knee' ? /\bknees?\b/ : /\b(lower|low|my|left|right) back\b/, h = readHist(), hit = '';
+ Object.keys(h).forEach(function(k){ _asArr(h[k]).forEach(function(e){ if (e && e.n && e.d >= L.d && e !== L && _daysAgo(e.d) <= 21 && re.test(String(e.n).toLowerCase()) && _noteMood(e.n) === 'ow') hit = part; }); });
+ return hit; }
 function _sugg(p, o){
- var L = p[p.length-1]; if (!L || !(L.r > 0)) return null; var mood = _noteMood(L.n);
+ var L = p[p.length-1]; if (!L || !(L.r > 0)) return null; var mood = _noteMood(L.n) || (o.area ? 'ow' : '');
  var u = L.u || 'lb', w = _conv(L.w, u, o.unit), gap = _daysAgo(L.d), un = o.unit;
  var s1 = (o.full || '').match(/when (\d+) is clean/i), useS1 = /S1 reaches/i.test(o.ladder) || !!s1, rr = function(e){ return useS1 ? (e.r1 || e.r) : e.r; };
  var cm = o.ladder.match(/(\d+)\s*clean/i) || s1, pl = (o.full || '').match(/(?:^|\| )(\d+)\+/);   // the card's own ladder names its top; else the top of the range it prints; 15 or 20 is only the last resort
@@ -5181,7 +5213,7 @@ function _sugg(p, o){
  if (o.dip && thr && rr(L) >= thr) return { t:'Top of ' + (o.rngLo || 6) + '–' + thr + ' — slow the lowering or add a pause. The 90° cap stays' };
  if (w > 0 && thr && rr(L) >= thr && !o.noUp && !o.dip && !mood){ var st = _wstep(w, un, 1); return { up:1, from:w, w:w + st, lo:o.rngLo || 0, t:'Up to ' + (w + st) + ' ' + un + '? You hit ' + rr(L) + ' — tap if you want it' }; }
  if (w > 0 && ((P && Q && rr(L) <= Math.max(rr(P), rr(Q)) - 3) || _slidFlag(p))){ var sd = _wstep(w, un, -1), w3 = Math.max(w - sd, 0); return { w:w3, down:1, t:'−1 step · reps slid, ' + w3 + ' ' + un + ' today' }; }
- if (mood) return { hold: mood, t:'Today: ' + (wt ? wt + ', ' : '') + 'match ' + rr(L) + unitR + ', nothing added · ' + (mood === 'ow' ? 'your note flagged it last time' : 'you wrote it was hard last time') };
+ if (mood) return { hold: mood, t:'Today: ' + (wt ? wt + ', ' : '') + 'match ' + rr(L) + unitR + ', nothing added · ' + (mood === 'ow' ? (o.area && !_noteMood(L.n) ? 'your note flagged your ' + (o.area === 'back' ? 'low back' : o.area) : 'your note flagged it last time') : 'you wrote it was hard last time') };
  if (P && Q && R4 && rr(P) === rr(L) && rr(Q) === rr(L) && rr(R4) === rr(L)) return { t:'Same ' + rr(L) + unitR + ' four times — swap the lift, or drop one step and rebuild' };
  var nx = o.timed ? rr(L) + 5 : (thr && rr(L) < thr ? Math.min(rr(L) + 1, thr) : rr(L) + 1);
  if (P && Q && rr(P) === rr(L) && rr(Q) === rr(L)) return { t:'Same ' + rr(L) + unitR + ' three times — chase ' + nx + ', or hold and own it' };
@@ -5218,7 +5250,7 @@ function buildJots(){
  var ladder = card.dataset.blk === 'b' ? (card.dataset.altProg || '') : [].map.call(card.querySelectorAll('.prog-block:not(.prog-block-alt) .pn'), function(x){ return x.textContent; }).join(' | ');
  var full = card.dataset.blk === 'b' ? ladder : [].map.call(card.querySelectorAll('.prog-block:not(.prog-block-alt) .prog-step'), function(x){ return x.textContent; }).join(' | ');
  var rm = st0.match(/S1:\s*(\d+)(?:\s*[–-]\s*(\d+))?/), dip = card.dataset.id === 'd1e-dip', rng = dip ? [6, 10] : rm ? [rm[2] ? +rm[1] : 0, rm[2] ? +rm[2] : +rm[1]] : [0, 0];
- var sg = (!mine && !wOnly && !firstW) ? _sugg(p, { tgt:tgt, ladder:ladder, full:full, two:twoSets, unit:wUnit, fixed:/fixed/i.test(st0) || NO_UP[card.dataset.id], timed:timed || mins, mins:mins, hi:/lateral|rear-delt|face pull/i.test(name), hiR:rng[1], rngLo:rng[0], dip:dip, noUp:_easyWk() || _retOn() }) : null;
+ var sg = (!mine && !wOnly && !firstW) ? _sugg(p, { tgt:tgt, ladder:ladder, full:full, two:twoSets, unit:wUnit, fixed:/fixed/i.test(st0) || NO_UP[card.dataset.id], timed:timed || mins, mins:mins, hi:/lateral|rear-delt|face pull/i.test(name), hiR:rng[1], rngLo:rng[0], dip:dip, noUp:_easyWk() || _retOn(), area:_areaFlag(card.dataset.id, p) }) : null;
  if (sg && sg.down && !own) v.w = sg.w;   // only ever lowers what's preloaded; going up is her tap
  var bwNow = !mine && BW_NOW[card.dataset.id];
  if (bwNow){ v.w = 0; if (sg && sg.t) sg.t = sg.t.replace(/same [\d.]+ (lb|kg), /, 'bodyweight, ').replace(/: [\d.]+ (lb|kg), /, ': bodyweight, '); }   // the +lb box is only for a dumbbell you choose to hold
@@ -5340,12 +5372,13 @@ function buildJots(){
   var _n = parseFloat(String(i.value).replace(',', '.')); if (isFinite(_n) && (_n > 0 || i.parentNode.dataset.k === 'w')) v[i.parentNode.dataset.k] = Math.round(_n * 100) / 100; paintFirst(); });
  // timed sets: a stopwatch that writes the seconds into the box when you stop it
  var swb = row.querySelector('.swb');
- if (swb){ var sw0 = 0, swT = 0, sides = /each/i.test(st0), sd = 0, sd1 = 0;
+ if (swb){ var sw0 = 0, swT = 0, sides = /each/i.test(st0), sd = 0, sd1 = 0, cdT = 0, cdN = 0, tg = 0;
   var sdName = function(i){ var f = /right side first/i.test((card.querySelector('.start-l') || {}).textContent || '') ? 1 : 0; return (i ^ f) ? 'Right' : 'Left'; };
   var swIdle = function(){ swb.textContent = sides ? 'Time ' + sdName(sd).toLowerCase() + ' side' : 'Time it'; swb.classList.remove('run'); };
   var swPut = function(sec){ v.r = sec; var ri = row.querySelector('.stp[data-k="r"] .stv'); if (ri) ri.value = sec; paintFirst(); };
   // each-side holds: time one side, then the other; the shorter side is the set and it logs itself
   var swStop = function(quiet){
+   if (cdT){ clearInterval(cdT); cdT = 0; if (quiet) sd = 0; swIdle(); return; }
    if (!sw0){ if (quiet && sd){ sd = 0; swIdle(); } return; }
    clearInterval(swT); var sec = Math.max(1, Math.round((Date.now() - sw0) / 1000)); sw0 = 0;
    if (sides && sd === 0 && !quiet){ sd = 1; sd1 = sec; swPut(sec); swIdle(); _toast(sdName(0) + ' ' + sec + 's. Now the ' + sdName(1).toLowerCase() + ' side.'); return; }
@@ -5357,10 +5390,15 @@ function buildJots(){
   card._swStop = function(){ swStop(true); };
   swIdle();
   swb.addEventListener('click', function(){
-   if (sw0){ swStop(); return; }
+   if (sw0 || cdT){ swStop(); return; }
    var lab = sides ? sdName(sd) + ' ' : '';
-   sw0 = Date.now(); swb.classList.add('run'); swb.textContent = lab + '0:00 · stop'; requestWakeLock();
-   swT = setInterval(function(){ if (!swb.isConnected){ clearInterval(swT); sw0 = 0; return; } var e = Math.round((Date.now() - sw0) / 1000); swb.textContent = lab + Math.floor(e / 60) + ':' + ('0' + e % 60).slice(-2) + ' · stop'; }, 250); }); }
+   _armAudio(); requestWakeLock(); tg = sd === 0 && v.r > 0 ? v.r : tg;
+   // five seconds to get into position, a low tick each second, then a high tone and the clock starts
+   var go = function(){ sw0 = Date.now(); var rung = false; _tick(1); swb.textContent = lab + '0:00 · stop';
+    swT = setInterval(function(){ if (!swb.isConnected){ clearInterval(swT); sw0 = 0; return; } var e = Math.round((Date.now() - sw0) / 1000); swb.textContent = lab + Math.floor(e / 60) + ':' + ('0' + e % 60).slice(-2) + ' · stop';
+     if (!rung && tg > 0 && e >= tg){ rung = true; _beep(); } }, 250); };
+   cdN = 5; swb.classList.add('run'); swb.textContent = lab + 'get set · ' + cdN + ' · tap to cancel'; _tick(0);
+   cdT = setInterval(function(){ if (!swb.isConnected){ clearInterval(cdT); cdT = 0; return; } cdN--; if (cdN <= 0){ clearInterval(cdT); cdT = 0; go(); return; } swb.textContent = lab + 'get set · ' + cdN + ' · tap to cancel'; _tick(0); }, 1000); }); }
  else card._swStop = null;
  // one note box, no length cap: mid-lift it notes the set you're on (saved as "S2: …"), after the last set it notes the lift
  var lastN = (p.filter(function(e){ return e.n; }).pop() || {}).n;
@@ -5494,7 +5532,8 @@ function _paintPatterns(slow){
  host.innerHTML = out + '</div></div>';
  var box = host.querySelector('.pt'), pick = host.querySelector('#ptPick'), hlA = '', when = function(key){ var a = ago(key); return a === 0 ? 'Today' : a === 1 ? 'Yesterday' : MN[D(key).getMonth()] + ' ' + D(key).getDate(); };
  var show = function(key){ var x = byD[key]; if (!x) return; var mi = mins(x);
-  pick.textContent = when(key) + ' · ' + (DAY_NAME[x.day] || 'Other day') + ' · ' + x.n + ' lifts' + (mi ? ' · ' + mi + ' min' : '');
+  var dn = {}; try { dn = _asObj(_asObj(JSON.parse(store.get('bp-daynote') || '{}'))[key + '|' + x.day]); } catch(e){}
+  pick.innerHTML = _esc(when(key) + ' · ' + (DAY_NAME[x.day] || 'Other day') + ' · ' + x.n + ' lifts' + (mi ? ' · ' + mi + ' min' : '')) + (dn.a ? '<span>Before: ' + _esc(dn.a) + '</span>' : '') + (dn.b ? '<span>After: ' + _esc(dn.b) + '</span>' : '');
   host.querySelectorAll('.pt-dot').forEach(function(n){ n.classList.toggle('on', n.dataset.d === key); }); };
  var light = function(a){ hlA = hlA === a ? '' : a; box.classList.toggle('has', !!hlA);
   host.querySelectorAll('.pt-row').forEach(function(n){ n.classList.toggle('on', n.dataset.a === hlA); });
@@ -5738,7 +5777,7 @@ function _ghMerge(d){
    a.sort(function(x, y){ return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; });
    if (a.length) loc[k] = a.slice(-12); else delete loc[k];
   });
-  writeHist(loc); added += _fixRow();
+  writeHist(loc); added += _fixRow() + _fixCustom();
  }
  if (d['bp-sess']){
   var rs = []; try { rs = _asArr(JSON.parse(d['bp-sess'])); } catch(e){ rs = []; }
@@ -6353,7 +6392,7 @@ function _toast(msg){
 var PLAN_MIN = 45;
 var SLOT = {
  d1e1:'vpull', 'd1e-dip':'dip', d1e3:'hpull', 'd2e-serr':'serratus', 'd1-pullover':'latiso', d1e5:'rdelt', 'd5-erot':'cuff', 'd1e-curl':'bi', 'd5-tripush':'tri',
- 'd2e-press':'chest', 'd3-chin':'vpull', d2e1:'ohp', 'd3-sapd':'latuni', 'd3-seatpd':'latuni', d2e3:'tri', 'd3e-stir':'corerot', d2e2:'sdelt', 'd3-wrow':'hpull', 'd3-inccurl':'bi', 'd3-stcalf':'calf',
+ 'd2e-press':'chest', 'd1-incdb':'chest', 'd3-chin':'vpull', d2e1:'ohp', 'd3-sapd':'latuni', 'd3-seatpd':'latuni', d2e3:'tri', 'd3e-stir':'corerot', d2e2:'sdelt', 'd3-wrow':'hpull', 'd3-inccurl':'bi', 'd3-stcalf':'calf',
  'd4b-legext':'quad', d3e7:'hamknee', 'd1-backext':'backext', 'd3e-abd':'gmed', 'd1-hiphike':'gmed', 'd1e-carry':'corelat', d2e6:'corerot', 'd4b-calf':'calf', 'd1-latraise':'sdelt',
  'd3-rdl':'hamhip', 'd3-abdlean':'gmed', d4b1:'glute', d3e3:'quad', 'd4b-legcurl':'hamknee', 'd3e-splank':'corelat', 'd2-kick':'glute', 'd2-sled':'cond', 'd3e-scalf':'calf'
 };
@@ -6362,7 +6401,7 @@ var PRIORITY_SLOT = { vpull:1, latuni:1, hpull:1, rdelt:1, gmed:1, corelat:1, ca
 // where the page order puts a lift too low for what it does (strength and resilience first, fun last)
 var RANK = { 'd1-tib':1 };
 // long days: the third set goes to the lifts that build strength or capacity, never the fun ones
-var LONG_S3 = { d1e1:1, 'd3-chin':1, 'd2e-press':1, 'd3-sapd':1, 'd3-seatpd':1, d4b1:1, 'd3-stcalf':1, 'd4b-legext':1, 'd3e-abd':1, 'd1-latraise':1, d2e2:1, 'd1-hiphike':1 };   // the lagging muscles (lats, side delts, side glutes) get the extra set first
+var LONG_S3 = { d1e1:1, 'd3-chin':1, 'd2e-press':1, 'd1-incdb':1, 'd3-sapd':1, 'd3-seatpd':1, d4b1:1, 'd3-stcalf':1, 'd4b-legext':1, 'd3e-abd':1, 'd1-latraise':1, d2e2:1, 'd1-hiphike':1 };   // the lagging muscles (lats, side delts, side glutes) get the extra set first
 function _ymd(ts){ var d = new Date(ts - DAY_SHIFT_MS); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
 // minutes per lift, from your own sessions (working time where it was measured)
 function _pace(){
@@ -6383,7 +6422,7 @@ function _slotsOn(ymd){
  return out;
 }
 function _isSkill(c){ return !!c.querySelector(':scope > .drills'); }
-var EXTRA_PRI = { d1e1:1, 'd1e-dip':1, 'd2e-press':1, d4b1:1 };   // the muscle-up pull, dips, press and hip thrust: never the first thing cut
+var EXTRA_PRI = { d1e1:1, 'd1e-dip':1, 'd2e-press':1, 'd1-incdb':1, d4b1:1 };   // the muscle-up pull, dips, press and hip thrust: never the first thing cut
 function _cutTier(id, dayId){
  var sl = SLOT[id]; if (PRIORITY_SLOT[sl] || EXTRA_PRI[id] || (KEY_LIFTS[dayId] || []).some(function(k){ return k[0] === id; })) return 0;
  if (sl === 'corerot' || sl === 'backext') return 1;
@@ -6392,7 +6431,7 @@ function _cutTier(id, dayId){
 }
 var SHORT = { 'd5e-archer':'Muscle-up drills', d1e1:'Pull-ups', 'd1e-dip':'Dips', d1e3:'Machine row', 'd2e-serr':'Push-up plus', 'd1-pullover':'Pullover', d1e5:'Face pull', 'd1-latraise':'Dumbbell side raise', 'd5-erot':'External rotation', 'd1e-curl':'Curl', 'd5-tripush':'Pushdown',
  'd5e-pistol':'Pistol drills', 'd4b-legext':'Leg extension', d3e7:'Nordic curl', 'd1-backext':'Back extension', 'd3e-abd':'Hip abductor', 'd1-adduct':'Hip adductor', 'd1-hiphike':'Hip hike', 'd1e-carry':'Anti-lean hold', d2e6:'Pallof press', 'd4b-calf':'Calf raise', 'd1-tib':'Shin raise',
- d5e1:'Handstand drills', 'd2e-press':'Chest press', 'd3-chin':'Chin-ups', d2e1:'Pike push-up', 'd3-sapd':'1-arm pulldown', 'd3-seatpd':'Seated pulldown', d2e3:'Overhead triceps', 'd3e-stir':'Stir the pot', d2e2:'Cable side raise', 'd3-wrow':'Wide cable row', 'd3-inccurl':'Incline curl',
+ d5e1:'Handstand drills', 'd2e-press':'Chest press machine', 'd1-incdb':'Incline dumbbell press', 'd3-chin':'Chin-ups', d2e1:'Pike push-up', 'd3-sapd':'1-arm pulldown', 'd3-seatpd':'Seated pulldown', d2e3:'Overhead triceps', 'd3e-stir':'Stir the pot', d2e2:'Cable side raise', 'd3-wrow':'Wide cable row', 'd3-inccurl':'Incline curl',
  'd3-rdl':'RDL', 'd3-abdlean':'Leaning abductor', d4b1:'Hip thrust', d3e3:'Split squat', 'd4b-legcurl':'Leg curl', 'd3e-splank':'Copenhagen plank', 'd2-kick':'Glute kickback', 'd2-sled':'Treadmill drag', 'd3-stcalf':'Calf press', 'd3e-scalf':'Seated calf', 'd2-tib':'Shin raise',
  'd6-hs':'Handstand', 'd6-crow':'Crow', 'd6-plank':'Plank taps', 'd6-spin':'Bike' };
 var SHORT_B = { d1e3:'Cable row', 'd1-pullover':'Straight-arm pull', d1e5:'Reverse pec-deck', 'd1-latraise':'Seated side raise', 'd5-erot':'Y-raise', 'd1e-curl':'Hammer curl', 'd5-tripush':'Kickback', 'd3e-abd':'Abductor, heavy',
