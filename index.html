@@ -1577,6 +1577,7 @@ body.travelling :is(.week,.home,.startbtn,.hm-any,.hm-rw,#rwPill,#sqCard,.startw
 .addex{margin:16px 0 4px;border:1px dashed var(--bdr);border-radius:13px;padding:12px}
 .addex .ax-more{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font:500 13px/1.35 var(--sans);color:var(--fade)}
 .addex .ax-more[hidden]{display:none}
+.addex .ax-sug{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.addex .ax-sug[hidden]{display:none}.addex .ax-sug>span{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--p);margin-bottom:2px}
 .addex .ax-more button{min-height:44px;padding:0 14px;border-radius:100px;border:1px solid rgba(189,166,255,.45);background:rgba(189,166,255,.08);color:var(--txt);font:600 12.5px var(--sans);cursor:pointer}
 .addex .ax-q{display:block;width:100%;min-height:46px;padding:0 14px;border:1px solid var(--bdr);border-radius:11px;background:var(--s1);color:var(--txt);font:500 16px var(--sans);-webkit-appearance:none;appearance:none}
 .addex .ax-q::placeholder{color:var(--dim)}
@@ -3605,15 +3606,39 @@ html.has-touch body:not(.focus)::before{animation:aur 24s ease-in-out infinite a
 function _asObj(v){ return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
 function _asArr(v){ return Array.isArray(v) ? v.filter(function(x){ return x && typeof x === 'object'; }) : []; }
 // storage that never throws: falls back to memory when the browser blocks it
-var APP_V = '2026-12-10.2';
+var APP_V = '2026-12-10.3';
 // if anything in this file throws at load, the page would half-build with no number rows; keep the error and rebuild what we can
 var _lastErr = null;
 window.addEventListener('error', function(ev){ var m = (ev.message || 'error') + (ev.lineno ? ' @' + ev.lineno : ''); _lastErr = m; try { localStorage.setItem('bp-err', m); } catch(e){}
  setTimeout(function(){ try { if (typeof applyWildcards === 'function') applyWildcards(); } catch(e){} try { if (typeof applyBlock === 'function') applyBlock(); } catch(e){} try { if (typeof buildJots === 'function') buildJots(); } catch(e){} try { if (typeof renderNumbers === 'function') renderNumbers(); } catch(e){} try { if (typeof _toast === 'function') _toast('Something broke — see Numbers'); } catch(e){} }, 0); });
+// ── the journal: every change to what is recorded becomes one timestamped line, kept per month ──
+// { t: epoch ms, k: what changed, id: which lift / day / key, v: the new value (null = removed), bf: 1 on lines rebuilt from older history }
+var _evMute = 0, EV_KEYS = { 'bp-hist':1, 'bp-sess':1, 'bp-week':1, 'bp-block':2, 'bp-wild':2, 'bp-daynote':1, 'bp-plan':2, 'bp-swap':1, 'bp-skipd':1, 'bp-later':1, 'bp-add':2, 'bp-done':1, 'bp-drills':1, 'bp-complete':1,
+ 'bp-rw':2, 'bp-lowbat':2, 'bp-trip':2, 'bp-trip-log':1, 'bp-custom':1, 'bp-seat':1, 'bp-units':1, 'bp-rungs':1, 'bp-return':2, 'bp-reset':2, 'bp-express':2, 'bp-gym':2 };   // 1 = line per changed entry, 2 = the whole value
+function _evMonth(t){ var d = new Date(t); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+function _evGet(key){ try { var a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function _evDirty(m, t){ try { var dm = JSON.parse(localStorage.getItem('bp-ev-dirty') || '{}') || {}; if (m){ dm[m] = t; localStorage.setItem('bp-ev-dirty', JSON.stringify(dm)); } return dm; } catch(e){ return {}; } }
+function _ev(k, id, v){
+ try { var now = Date.now(), m = _evMonth(now), key = 'bp-ev-' + m, a = _evGet(key), L = a[a.length - 1];
+  if (L && !L.bf && L.k === k && (L.id || null) === (id || null) && now - L.t < 8000) a.pop();   // a stepper held down is one change, not ten
+  var e = { t: now, k: k }; if (id !== null && id !== undefined) e.id = id; e.v = v === undefined ? null : v; a.push(e);
+  localStorage.setItem(key, JSON.stringify(a)); _evDirty(m, now); } catch(e){}
+}
+function _evPar(x){ if (x === null || x === undefined) return null; try { return JSON.parse(x); } catch(e){ return x; } }
+function _evDiff(k, o, n){
+ var a = _evPar(o), b = _evPar(n), nm = k.slice(3), J = JSON.stringify, isO = function(x){ return !!x && typeof x === 'object' && !Array.isArray(x); };
+ if (EV_KEYS[k] === 1 && isO(b) && (isO(a) || a === null)){ a = a || {};
+  Object.keys(b).forEach(function(s){ if (J(a[s]) !== J(b[s])) _ev(nm, s, nm === 'hist' && Array.isArray(b[s]) ? b[s][b[s].length - 1] : b[s]); });
+  Object.keys(a).forEach(function(s){ if (!(s in b)) _ev(nm, s, null); });
+ } else if (EV_KEYS[k] === 1 && Array.isArray(b) && (Array.isArray(a) || a === null)){ var had = {}; (a || []).forEach(function(x){ had[J(x)] = 1; });
+  b.forEach(function(x, i){ if (!had[J(x)]) _ev(nm, String((x && (x.k || x.id)) || i), x); });
+ } else _ev(nm, null, b);
+}
 var _mem = {}, _wpMemo = null, store = {
  get: function(k){ try { var v = localStorage.getItem(k); if (v !== null) return v; } catch(e){} return k in _mem ? _mem[k] : null; },
- set: function(k, v){ _wpMemo = null; _enMemo = {}; _mem[k] = String(v); try { localStorage.setItem(k, v); } catch(e){} },
- del: function(k){ _wpMemo = null; _enMemo = {}; delete _mem[k]; try { localStorage.removeItem(k); } catch(e){} }
+ set: function(k, v){ var o = EV_KEYS[k] && !_evMute ? store.get(k) : null; _wpMemo = null; _enMemo = {}; _mem[k] = String(v); try { localStorage.setItem(k, v); } catch(e){}
+  if (EV_KEYS[k] && !_evMute && (o || '') !== String(v)) try { _evDiff(k, o, String(v)); } catch(e){} },
+ del: function(k){ if (EV_KEYS[k] && !_evMute && store.get(k) !== null) _ev(k.slice(3), null, null); _wpMemo = null; _enMemo = {}; delete _mem[k]; try { localStorage.removeItem(k); } catch(e){} }
 };
 
 // sticky offsets follow the real nav height (it wraps on desktop, grows with the notch inset and once the webfont lands)
@@ -3787,7 +3812,7 @@ setInterval(updateResetCountdown, 30 * 1000);
 
 // ── Day completion sentinels ──
 var _DC_HOME = '<button type="button" class="dc-home" onclick="setFocus(null)"><i class="ic ic-back ic-sm" aria-hidden="true"></i> Home</button>';
-function updateDayComplete() {
+function updateDayComplete() { if (typeof _sugSoon === 'function') _sugSoon();
  document.querySelectorAll('.day-complete').forEach(el => {
  const dayId = el.dataset.day;
  const cards = [...document.querySelectorAll(`#${dayId} .excard, #${dayId} .wu`)].filter(c => !_hidden(c));
@@ -4643,7 +4668,7 @@ function _savePos(){
  try { sessionStorage.setItem('bp-pos-' + cur.id, _today() + '|' + Math.round(-cur.getBoundingClientRect().top)); } catch(e){}
 }
 function setFocus(id, keep){
- _savePos();
+ _savePos(); _ev('view', null, id || 'home');
  setTimeout(function(){ if (typeof _updateNavActive === 'function' && !_isPhone()){ _navLinks.forEach(function(l){ l.classList.remove('active'); }); _updateNavActive(); } _pickDay(); _paintSess(); paintTabs(); }, 60);
  if (!id){ _setNow(null); try { _paintBrief(); } catch(e){} }
  var b = document.body; b.classList.toggle('focus', !!id); if (id || !keep) b.classList.remove('browse');
@@ -4891,7 +4916,7 @@ function _goSection(id){
  var f = el.querySelector(':scope > .introfold, :scope > details'); if (f) f.open = true;
  el.scrollIntoView({ block: 'start' });
 }
-function openSheet(kind, stay){
+function openSheet(kind, stay){ _ev('view', null, 'sheet:' + kind);
  if (_sheetKind === kind && !stay){ closeSheet(); return; }
  var body = document.getElementById('sheetBody'), sh = document.getElementById('sheet'); if (!body || !sh) return;
  _putLogBack(); _sheetKind = kind;
@@ -5683,7 +5708,7 @@ function restoreNumbers(){
    var when = o.saved ? new Date(o.saved).toLocaleDateString() : 'an unknown date';
    if (!confirm('Restore ' + keys.length + ' saved item' + (keys.length === 1 ? '' : 's') + ' from ' + when + '?\n\nThis replaces what is on this device now.')) return;
    var rs0 = _resetDate();
-   keys.forEach(function(k){ store.set(k, d[k]); });
+   _evMute = 1; try { keys.forEach(function(k){ store.set(k, d[k]); }); } finally { _evMute = 0; }
    // an older backup cannot bring back numbers from before a fresh start
    var rs = [rs0, _resetDate()].sort().pop(); if (rs){ store.set('bp-reset', rs); var hh = readHist(); Object.keys(hh).forEach(function(k){ hh[k] = _asArr(hh[k]).filter(function(e){ return e && e.d >= rs; }); if (!hh[k].length) delete hh[k]; }); writeHist(hh); }
    document.querySelectorAll('.exlog').forEach(function(x){ x.remove(); });
@@ -5805,6 +5830,38 @@ function _ghMerge(d){
   (Array.isArray(cr) ? cr : []).forEach(function(x){ if (x && /^x-/.test(x.id) && x.name && !ci[x.id]){ cl.push({ id: x.id, name: String(x.name).slice(0, 60) }); ci[x.id] = 1; added++; } }); if (cl.length) store.set('bp-custom', JSON.stringify(cl)); }
  return added;
 }
+var _ghMerge0 = _ghMerge; _ghMerge = function(d){ _evMute = 1; try { return _ghMerge0(d); } finally { _evMute = 0; } };   // what another device logged is not a new event here
+// the journal goes to the log repo as events/YYYY-MM.jsonl, one line per event, merged with what is already there
+var _evBusy = 0;
+function _evPush(){
+ var c = readGH(); if (!c || c.err || _evBusy) return;
+ var dm = _evDirty(), ms = Object.keys(dm).sort(); if (!ms.length) return;
+ var m = ms[0], mark = dm[m], key = 'bp-ev-' + m, url = GH_API + '/repos/' + c.repo + '/contents/events/' + m + '.jsonl'; _evBusy = 1;
+ fetch(url, { headers:_ghHead(c), cache:'no-store' }).then(function(r){ if (r.status === 404) return null; if (!r.ok) throw new Error('events ' + r.status); return r.json(); })
+ .then(function(j){
+  var loc = _evGet(key), seen = {}, all = [], add = function(e){ if (!e || !e.t || !e.k) return; var s = e.t + '|' + e.k + '|' + (e.id || ''); if (seen[s]) return; seen[s] = 1; all.push(e); };
+  loc.forEach(add);
+  if (j && j.content) _b64dec(j.content).split('\n').forEach(function(l){ if (l.trim()) try { add(JSON.parse(l)); } catch(e){} });
+  all.sort(function(a, b){ return a.t - b.t; });
+  if (all.length !== loc.length) try { localStorage.setItem(key, JSON.stringify(all)); } catch(e){}
+  var body = { message: 'events: ' + m, content: _b64enc(all.map(function(e){ return JSON.stringify(e); }).join('\n') + '\n') }; if (j && j.sha) body.sha = j.sha;
+  return fetch(url, { method:'PUT', headers:_ghHead(c), body: JSON.stringify(body) });
+ }).then(function(r){ if (!r.ok) throw new Error('events ' + r.status);
+  var d2 = _evDirty(); if (d2[m] === mark){ delete d2[m]; try { localStorage.setItem('bp-ev-dirty', JSON.stringify(d2)); if (m < _evMonth(Date.now())) localStorage.removeItem(key); } catch(e){} }   // a finished month lives in the repo, not on the phone
+  _evBusy = 0; if (Object.keys(d2).length) setTimeout(_evPush, 1500);
+ }).catch(function(){ _evBusy = 0; });   // never blocks or flags the main sync; the month stays marked and goes next time
+}
+// once: rebuild journal lines from the history already on the phone, so the sequence starts at the first logged session
+function _evBackfill(){
+ try { if (localStorage.getItem('bp-ev-bf')) return; var h = readHist(), ss = readSess(); if (!Object.keys(h).length && !ss.length) return;
+  var by = {}, put = function(t, k, id, v){ var m = _evMonth(t); (by[m] = by[m] || []).push({ t: t, k: k, id: id, v: v, bf: 1 }); }, td = _today();
+  ss.forEach(function(x){ if (x && x.k && x.s) put(x.e || x.s, 'sess', x.k, x); });
+  Object.keys(h).forEach(function(k, i){ _asArr(h[k]).forEach(function(e){ if (!e || !e.d || e.d === td) return;
+   var day = ss.filter(function(x){ return x && x.d === e.d && x.s; })[0];   // placed inside its session when there is one, else noon
+   put((day ? day.s : new Date(e.d + 'T12:00').getTime()) + 1000 + i, 'hist', k, e); }); });
+  Object.keys(by).forEach(function(m){ var key = 'bp-ev-' + m, all = by[m].concat(_evGet(key)).sort(function(a, b){ return a.t - b.t; }); localStorage.setItem(key, JSON.stringify(all)); _evDirty(m, Date.now()); });
+  localStorage.setItem('bp-ev-bf', '1'); } catch(e){}
+}
 function _repaintDrills(){ document.querySelectorAll('.drill').forEach(function(d){ if (d._paintN) d._paintN(); }); }
 function _ghRepaint(){
  document.querySelectorAll('.exlog').forEach(function(x){ x.remove(); });
@@ -5828,7 +5885,7 @@ function ghPull(quiet){
   if (!j){ delete c.sha; writeGH(c); paintGH(); return false; }   // log.json gone: a stale sha would 422 forever
   c.sha = j.sha; writeGH(c); _ghPulledAt = Date.now();
   var o = {}; try { o = JSON.parse(_b64dec(j.content)); } catch(e){ throw new Error('log.json is not readable'); }
-  var added = _ghMerge(o && o.data);
+  var added = _ghMerge(o && o.data); _evBackfill();
   if (added) _ghRepaint();
   paintGH();
   if (!quiet) _toast(added ? 'Pulled — ' + added + ' new entr' + (added === 1 ? 'y' : 'ies') : 'Up to date');
@@ -5861,6 +5918,7 @@ function ghPush(quiet, retried){
    try { store.set('bp-bk', t); if (store.get('bp-gh-dirty') === d0) store.del('bp-gh-dirty'); } catch(e){}
    paintGH(); paintBackupNote();
    if (!quiet) _toast('Synced');
+   setTimeout(_evPush, 400);
    return true;
   });
  }).catch(function(e){ if (_ghOffline(e)){ ghTouch(); if (!quiet) _toast('No connection — will sync later'); return false; } var cc = readGH(); if (cc) _ghErr(cc, e.message); if (!quiet) _toast(e.message); return false; });
@@ -6221,6 +6279,7 @@ function streamlineCards(){
     }
   });
 }
+_evBackfill(); _ev('open', null, APP_V);
 _blockAuto(); applyWildcards(); applyBlock();
 paintWarmups();
 streamlineCards(); addFormLinks();
@@ -6811,24 +6870,49 @@ function _paintDayNotes(){
   });
  });
 }
+// time left at the end: the next lifts the planner would have given a longer day, one tap each
+function _sugFor(sec){
+ var p = readPlan(); if (!p || p.day !== sec.id || p.mode === 'lift' || p.full) return [];
+ var big; try { big = planDay(sec.id, 80); } catch(e){ return []; }
+ var t = _today(), h = readHist(), out = [], seen = {};
+ big.keep.concat(big.rescue).forEach(function(id){
+  var c = document.querySelector('.section .excard[data-id="' + id + '"]'); if (!c || seen[id] || c.classList.contains('wild') || c.classList.contains('done')) return; seen[id] = 1;
+  var here = c.closest('.section') === sec; if (here && !_hidden(c)) return;
+  var arr = _asArr(h[_logKey(c)]), L = arr[arr.length - 1]; if (L && L.d === t) return;
+  var gap = L ? Math.round((new Date(t + 'T12:00') - new Date(L.d + 'T12:00')) / 864e5) : null, src = (big.src || {})[id];
+  out.push({ id: id, name: _shortOf(c), why: (here ? 'Cut for time today' : 'From ' + (DAY_NAME[src] || 'another day')) + ' · ' + (gap === null ? 'not logged yet' : gap === 1 ? 'last done yesterday' : 'last done ' + gap + ' days ago') }); });
+ return out.slice(0, 3);
+}
+function _paintSug(sec){
+ var el = sec.querySelector('.addex .ax-sug'); if (!el) return;
+ var xs = []; try { xs = _sugFor(sec); } catch(e){}
+ var cs = typeof _curSess === 'function' ? _curSess(sec.id) : null, mins = cs && cs.s ? Math.round((Date.now() - cs.s) / 6e4) : 0, pc = Math.round(_pace());
+ el.hidden = !xs.length; if (!xs.length){ el.innerHTML = ''; return; }
+ el.innerHTML = '<span>' + (mins > 0 && mins < 240 ? mins + ' min in. ' : '') + 'Time left? Next in line, about ' + pc + ' min each</span>' +
+  xs.map(function(x){ return '<button type="button" class="ax-it" data-id="' + _esc(x.id) + '">' + _esc(x.name) + '<span>' + _esc(x.why) + '</span></button>'; }).join('');
+}
+var _sugT = null;
+function _sugSoon(){ clearTimeout(_sugT); _sugT = setTimeout(function(){ var sec = document.querySelector('body.focus .section.cur'); if (sec) _paintSug(sec); }, 500); }
 function _paintAddBoxes(){
  document.querySelectorAll('.section[id^="d"]').forEach(function(sec){
   var list = sec.querySelector('.exlist'); if (!list || !DAY_NAME[sec.id]) return;
   var box = sec.querySelector('.addex');
   if (!box){ box = document.createElement('div'); box.className = 'addex';
-   box.innerHTML = '<div class="ax-more" hidden></div><input class="ax-q" type="search" placeholder="Add a lift…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search for a lift to add to today"><div class="ax-res" role="list"></div><p class="ax-hint">Own lift? Type it and add.</p>';
+   box.innerHTML = '<div class="ax-more" hidden></div><div class="ax-sug" hidden></div><input class="ax-q" type="search" placeholder="Add a lift…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search for a lift to add to today"><div class="ax-res" role="list"></div><p class="ax-hint">Own lift? Type it and add.</p>';
    list.insertAdjacentElement('afterend', box);
    var q = box.querySelector('.ax-q');
    q.addEventListener('input', function(){ _axSearch(box); });
    q.addEventListener('keydown', function(ev){ if (ev.key === 'Enter'){ ev.preventDefault(); var f = box.querySelector('.ax-it'); if (f) _axPick(box, f); } });
    box.querySelector('.ax-res').addEventListener('click', function(ev){ var b = ev.target.closest('.ax-it'); if (b) _axPick(box, b); });
    box.querySelector('.ax-more').addEventListener('click', function(ev){ var b = ev.target.closest('button[data-m]'); if (b && typeof setMode === 'function') setMode(sec.id, b.dataset.m); });
+   box.querySelector('.ax-sug').addEventListener('click', function(ev){ var b = ev.target.closest('.ax-it'); if (b){ _ev('suggest', b.dataset.id, 'taken'); _axPick(box, b); } });
   }
   // a trimmed day: one tap makes it longer without scrolling back to the top
   var more = box.querySelector('.ax-more'), m = typeof _mode === 'function' && DAY_ORDER.indexOf(sec.id) >= 0 ? _mode(sec.id) : 'full', ups = { '20': ['45', '60', 'full'], '45': ['60', '80', 'full'], '60': ['80', 'full'], '80': ['full'] }[m] || [];
   var lbl = { '45': '45 min', '60': '60 min', '80': '80 min', 'full': 'Every lift' };
   more.innerHTML = ups.length ? '<span>Got more time?</span>' + ups.map(function(k){ return '<button type="button" data-m="' + k + '">' + lbl[k] + '</button>'; }).join('') : '';
   more.hidden = !ups.length;
+  _paintSug(sec);
  });
 }
 // build (or restore) today's plan for a day you are about to train
