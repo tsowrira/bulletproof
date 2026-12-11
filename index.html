@@ -1380,6 +1380,7 @@ body.gym .seatjot:not(.has),.excard.done .seatjot{display:none}
 .gh-l{display:block;margin-bottom:9px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-family:var(--mono)}
 .gh-in{display:block;width:100%;margin-top:5px;padding:0 11px;height:46px;border:1px solid var(--bdr);border-radius:10px;background:rgba(0,0,0,.25);color:var(--txt);font:500 16px var(--sans)}
 .gh-in:focus{outline:none;border-color:var(--g)}
+input:-webkit-autofill,input:-webkit-autofill:focus,input:autofill{-webkit-text-fill-color:var(--txt);caret-color:var(--txt);box-shadow:0 0 0 99px #1b1830 inset;transition:background-color 99999s}
 /* "you earned a jump" hint, straight off last session's numbers */
 .upnudge{margin-left:2px;min-height:36px;padding:3px 11px;border:1px solid rgba(255,211,107,.45);border-radius:100px;background:rgba(255,211,107,.08);color:var(--gld);font:700 12px var(--sans);white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;vertical-align:middle}
 .upnudge:active{background:rgba(255,211,107,.2)}
@@ -3070,23 +3071,23 @@ html.has-touch body:not(.focus)::before{animation:aur 24s ease-in-out infinite a
 
 <div class="ssh" data-opt="1"><b>D</b>side core ↔ lats<span>both sets of 1, then both of 2</span></div>
 
-<div class="excard" data-id="d1e-carry" data-ss="D" data-opt="1">
+<div class="excard" data-id="d1-ohpallof" data-ss="D" data-opt="1">
 <div class="extop">
- <div class="ex-left"><div class="ssn">D1</div><div class="exname">Cable Anti-Lean Hold</div>
- <div class="start-l"><span>Right side first · left matches its time</span></div></div>
- <div class="exmeta"><div class="sets">2 × 25s each side</div><div class="rest-lbl">45s rest</div><div class="tempo">hold 25</div></div>
+ <div class="ex-left"><div class="ssn">D1</div><div class="exname">Overhead Pallof Press (Anti-Lean)</div>
+ <div class="start-l"><span>Right side first · left matches its reps</span></div></div>
+ <div class="exmeta"><div class="sets">2 × 8 each side</div><div class="rest-lbl">45s rest</div><div class="tempo">press 2 · hold 3 · lower 2</div></div>
  <button class="chk" onclick="toggleDone(this)" aria-label="Mark complete">○</button>
 </div>
-<div class="band-badge"><div class="band-dot" style="background:#86cbfe"></div><span class="band-txt">Pulley at chest height, D-handle, light weight. Stand side-on to the machine, a big step away.</span></div>
-<div class="cue">The cable tries to tip you sideways. Stay straight up; nothing moves.</div>
-<div class="feel"><b>Feel it</b>The side of the trunk away from the cable, holding you upright. Not the arms.</div>
+<div class="band-badge"><div class="band-dot" style="background:#86cbfe"></div><span class="band-txt">Pulley at chest height, D-handle, lighter than your Pallof weight. Side-on, one step out, knees soft.</span></div>
+<div class="cue">Press straight up — don't let the cable tip you sideways.</div>
+<div class="feel"><b>Feel it</b>The side of the trunk away from the cable, holding you upright, more as the hands go higher. Not the arms, not the neck.</div>
 <div class="feet">Hip-width and flat, toes straight ahead. Weight even on both feet; don't shift onto one.</div>
-<div class="setup"><strong>1.</strong> Hold the handle in both hands against your breastbone, elbows tucked to your ribs. Your arms only hold it there; they don't pull. <strong>2.</strong> Side-step away until the weight lifts off the stack. <strong>3.</strong> Stand tall 25s, ribs over hips, knees soft, breathing. Lean toward the machine, or twist to face it: set over. <strong>4.</strong> Walk back in, turn around, other side.</div>
+<div class="setup"><strong>1.</strong> Handle in both hands at the breastbone, ribs down, hips square. <strong>2.</strong> Press straight up in 2 until the hands are above your head, elbows soft; hold 3; lower in 2. <strong>3.</strong> Hands drift toward the machine, you lean, or the ribs flare: set over. Then turn around, other side.</div>
 <button class="acc-btn" onclick="toggle(this)"><span class="arr">▼</span> Level up</button>
 <div class="prog-wrap"><div class="prog-block">
- <div class="prog-step"><span class="pn">Now</span><span>Lightest weight, 2 holds of 25s each side, dead level</span></div>
- <div class="prog-step"><span class="pn">Next</span><span>25s → 40s, then one weight step up and build the time back</span></div>
- <div class="prog-step"><span class="pn">Harder</span><span>Feet closer together — smaller base, same rules</span></div>
+ <div class="prog-step"><span class="pn">Now</span><span>Light weight, 2 × 8 each side with a 3s hold at the top</span></div>
+ <div class="prog-step"><span class="pn">Next</span><span>Both sets dead upright → one pin up, same holds</span></div>
+ <div class="prog-step"><span class="pn">Then</span><span>Feet together, then half-kneeling — same holds</span></div>
 </div></div>
 </div>
 
@@ -3438,8 +3439,8 @@ html.has-touch body:not(.focus)::before{animation:aur 24s ease-in-out infinite a
     <button class="logbtn ghost" type="button" onclick="resetNumbers()">Start fresh</button>
    </div>
    <p class="gh-warn" style="margin-top:14px">This page has no server, so the token is stored <strong>in this browser</strong>. Use a <strong>fine-grained</strong> token with <strong>Contents: Read and write</strong> on the log repo and nothing else — then the worst case is one private log repo, never your code or your account.</p>
-   <label class="gh-l">Repo <input class="gh-in" id="ghRepo" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tsowrira/bulletproofLog"></label>
-   <label class="gh-l">Token <input class="gh-in" id="ghTok" type="password" autocomplete="off" autocapitalize="off" autocorrect="false" spellcheck="false" placeholder="github_pat_…"></label>
+   <label class="gh-l">Repo <input class="gh-in" id="ghRepo" type="text" autocomplete="off" data-1p-ignore data-lpignore="true" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tsowrira/bulletproofLog"></label>
+   <label class="gh-l">Token <input class="gh-in" id="ghTok" type="text" autocomplete="off" data-1p-ignore data-lpignore="true" style="-webkit-text-security:disc" autocapitalize="off" autocorrect="false" spellcheck="false" placeholder="github_pat_…"></label>
    <div class="bk">
     <button class="logbtn ghost" type="button" id="ghSave">Connect</button>
     <button class="logbtn ghost" type="button" id="ghNow">Sync now</button>
@@ -3606,7 +3607,7 @@ html.has-touch body:not(.focus)::before{animation:aur 24s ease-in-out infinite a
 function _asObj(v){ return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
 function _asArr(v){ return Array.isArray(v) ? v.filter(function(x){ return x && typeof x === 'object'; }) : []; }
 // storage that never throws: falls back to memory when the browser blocks it
-var APP_V = '2026-12-10.3';
+var APP_V = '2026-12-10.4';
 // if anything in this file throws at load, the page would half-build with no number rows; keep the error and rebuild what we can
 var _lastErr = null;
 window.addEventListener('error', function(ev){ var m = (ev.message || 'error') + (ev.lineno ? ' @' + ev.lineno : ''); _lastErr = m; try { localStorage.setItem('bp-err', m); } catch(e){}
@@ -3620,7 +3621,7 @@ function _evGet(key){ try { var a = JSON.parse(localStorage.getItem(key) || '[]'
 function _evDirty(m, t){ try { var dm = JSON.parse(localStorage.getItem('bp-ev-dirty') || '{}') || {}; if (m){ dm[m] = t; localStorage.setItem('bp-ev-dirty', JSON.stringify(dm)); } return dm; } catch(e){ return {}; } }
 function _ev(k, id, v){
  try { var now = Date.now(), m = _evMonth(now), key = 'bp-ev-' + m, a = _evGet(key), L = a[a.length - 1];
-  if (L && !L.bf && L.k === k && (L.id || null) === (id || null) && now - L.t < 8000) a.pop();   // a stepper held down is one change, not ten
+  if (L && !L.bf && L.k === k && EV_KEYS['bp-' + k] && (L.id || null) === (id || null) && now - L.t < 8000) a.pop();   // a stepper held down is one change, not ten
   var e = { t: now, k: k }; if (id !== null && id !== undefined) e.id = id; e.v = v === undefined ? null : v; a.push(e);
   localStorage.setItem(key, JSON.stringify(a)); _evDirty(m, now); } catch(e){}
 }
@@ -4506,7 +4507,7 @@ var TRIP = {
  db: { A: [['d-a1','Split squat, rear foot on the bench','2 × 8 / side','One dumbbell, your usual or lighter','w'], ['d-a2','Dumbbell bench press','2 × 10','Your usual or lighter, elbows tucked','w'], ['d-a3','Chest-supported row, incline bench','2 × 10','Chest on the pad, pull to the ribs','w'], ['d-a4','Lateral raise','2 × 12','Stop at shoulder height','w'], ['d-a5','Dumbbell RDL','2 × 10','5 lb, 3 down, 1 pause, 1 up','w']],
   B: [['d-b1','One-leg bridge, bench or bed','2 × 10 / side','Bodyweight, 2-count at the top'], ['d-b2','Step-up, low bench','2 × 8 / side','Bodyweight, lower for 3'], ['d-b3','One-arm row, hand on the bench','2 × 10 / side','Flat back, pull to the hip','w'], ['d-b4','Incline curl','2 × 10','Arms hang back, no swing','w'], ['d-b5','Pike push-up, feet on the floor','2 × 6','Stop when the elbows hit 90°']] },
  cable: { A: [['c-a1','Seated two-handle pulldown','2 × 10','Chest tall, ribs down','w'], ['c-a2','Cable face pull','2 × 15','Elbows high, pull to the eyes','w'], ['c-a3','Incline dumbbell press','2 × 10','Your usual or lighter','w'], ['c-a4','Cable Pallof press','2 × 10 / side','Do not let it turn you','w'], ['c-a5','Split squat, rear foot on the bench','2 × 8 / side','One dumbbell, your usual or lighter','w']],
-  B: [['c-b1','Seated wide cable row','2 × 10','Chest tall, squeeze and 3 back','w'], ['c-b2','Cable glute kickback','2 × 12 / side','Ribs down, move from the hip','w'], ['c-b3','Rope pushdown','2 × 12','Elbows pinned','w'], ['c-b4','Dumbbell RDL','2 × 10','5 lb, 3 down, 1 pause, 1 up','w'], ['c-b5','Cable anti-lean hold','2 × 20s / side','Stand tall, resist the pull','w']] }
+  B: [['c-b1','Seated wide cable row','2 × 10','Chest tall, squeeze and 3 back','w'], ['c-b2','Cable glute kickback','2 × 12 / side','Ribs down, move from the hip','w'], ['c-b3','Rope pushdown','2 × 12','Elbows pinned','w'], ['c-b4','Dumbbell RDL','2 × 10','5 lb, 3 down, 1 pause, 1 up','w'], ['c-b5','Overhead Pallof press','2 × 8 / side','Press straight up, do not let it tip you','w']] }
 };
 var TRIP_SKILL = 'Chest-to-wall handstand, 3 × 15s, shoulders pushed tall. Bar around? Active hang 2 × 10s, never passive.';
 var TRIP_TIERS = [['room', 'Room'], ['db', 'Dumbbells'], ['cable', 'Cable']];
@@ -5191,7 +5192,7 @@ var TRACK = { 'd1e1':5, 'd1e-dip':0, 'd1e3':70, 'd1-pullover':30, 'd3e3':25, 'd3
 // Block-B alternates start from their own first weight (0 = bodyweight), not the Block-A lift's
 var TRACK_B = { 'd3-wrow':15, 'd2e-press':15, 'd1-latraise':10, 'd3-inccurl':15, 'd3-stcalf':90, 'd1e3':40, 'd1-pullover':20, 'd4b-legcurl':20, 'd3e3':25, 'd3e-abd':90, 'd4b1':90, 'd1e-pld':60 };
 // weight-only memory (no reps): "what pin did I use last time?" for every other loaded lift
-var TRACK_W = { 'd1e5':20, 'd5-erot':5, 'd1e-curl':20, 'd2e6':15, 'd1e-carry':15, 'd2e3':25, 'd2e2':7.5, 'd2-kick':30, 'd3e-scalf':45, 'd1-hiphike':5, 'd3e7':10, 'd5-tripush':15 };
+var TRACK_W = { 'd1e5':20, 'd5-erot':5, 'd1e-curl':20, 'd2e6':15, 'd1e-carry':15, 'd1-ohpallof':10, 'd2e3':25, 'd2e2':7.5, 'd2-kick':30, 'd3e-scalf':45, 'd1-hiphike':5, 'd3e7':10, 'd5-tripush':15 };
 function _firstW(card){ if (card.dataset.id in TRACK_W) return TRACK_W[card.dataset.id]; var id = card.dataset.id; return (card.dataset.blk === 'b' && id in TRACK_B) ? TRACK_B[id] : TRACK[id]; }
 // cards whose load the ladder decides by hand — the app never suggests going heavier
 var NO_UP = { 'd3-rdl':1, 'd3e3':1, 'd3e7':1 };
@@ -5638,6 +5639,8 @@ function _bkPayload(){
  BK_KEYS.forEach(function(k){ var v = store.get(k); if (v !== null && v !== undefined) o.data[k] = v; });
  return o;
 }
+function _evAll(){ var o = {}; try { Object.keys(localStorage).forEach(function(k){ var m = /^bp-ev-(\d{4}-\d{2})$/.exec(k); if (m) o[m[1]] = _evGet(k); }); } catch(e){} return o;
+}
 // the last six weeks at a glance: a good week has training days and rest days
 function paintWeeks(){
  var el = document.getElementById('wkView'); if (!el) return;
@@ -5654,7 +5657,8 @@ function paintWeeks(){
 function paintBackupNote(){
  if (typeof paintWeeks === 'function') paintWeeks();
  var av = document.getElementById('appV'); if (av){ var le = _lastErr || store.get('bp-err');
-  av.innerHTML = '<span>v' + APP_V + '</span>' + (le ? '<span style="color:var(--r)">last error: ' + _esc(le) + '</span><a href="#" onclick="store.del(\'bp-err\');location.reload();return false">Reload app</a>' : '<a href="#" onclick="location.reload();return false">Reload app</a>'); }
+  var ew = 0, ed = _evDirty(); Object.keys(ed).forEach(function(m){ ew += _evGet('bp-ev-' + m).length; }); var ea = +localStorage.getItem('bp-ev-at');
+  av.innerHTML = '<span>v' + APP_V + '</span><span>' + (readGH() ? (ea ? 'journal sent ' + (_daysAgo(_ymd(ea)) === 0 ? 'today' : _daysAgo(_ymd(ea)) + ' d ago') : 'journal not sent yet') + (ew ? ' · ' + ew + ' lines waiting' : '') : 'journal on this phone only · ' + ew + ' lines') + '</span>' + (le ? '<span style="color:var(--r)">last error: ' + _esc(le) + '</span><a href="#" onclick="store.del(\'bp-err\');location.reload();return false">Reload app</a>' : '<a href="#" onclick="location.reload();return false">Reload app</a>'); }
  var n = document.getElementById('bkNote'); if (!n) return;
  var last = store.get('bp-bk'), hist = readHist(), any = Object.keys(hist).length, gh = readGH();
  if (gh && gh.err){ n.textContent = 'Sync stopped — tap to fix the key.'; n.className = 'bk-note stale'; n.onclick = function(){ var b = document.getElementById('ghBox'); if (b){ b.open = true; b.scrollIntoView({ block: 'nearest' }); } }; return; }
@@ -5667,7 +5671,7 @@ function paintBackupNote(){
  n.className = 'bk-note' + (ago >= 21 ? ' stale' : '');
 }
 function backupNumbers(){
- var o = _bkPayload(), txt = JSON.stringify(o, null, 1);
+ var o = _bkPayload(); o.events = _evAll(); var txt = JSON.stringify(o, null, 1);
  var name = 'bulletproof-' + _today() + '.json';
  var done = function(){ try { store.set('bp-bk', _today()); } catch(e){} paintBackupNote(); };
  try {
@@ -5709,6 +5713,9 @@ function restoreNumbers(){
    if (!confirm('Restore ' + keys.length + ' saved item' + (keys.length === 1 ? '' : 's') + ' from ' + when + '?\n\nThis replaces what is on this device now.')) return;
    var rs0 = _resetDate();
    _evMute = 1; try { keys.forEach(function(k){ store.set(k, d[k]); }); } finally { _evMute = 0; }
+   try { Object.keys(o.events || {}).forEach(function(m){ if (!/^\d{4}-\d{2}$/.test(m) || !Array.isArray(o.events[m])) return; var key = 'bp-ev-' + m, seen = {}, all = [];
+    _evGet(key).concat(o.events[m]).forEach(function(e){ if (!e || !e.t || !e.k) return; var q = e.t + '|' + e.k + '|' + (e.id || ''); if (!seen[q]){ seen[q] = 1; all.push(e); } });
+    all.sort(function(a, b){ return a.t - b.t; }); localStorage.setItem(key, JSON.stringify(all)); _evDirty(m, Date.now()); }); } catch(e){}
    // an older backup cannot bring back numbers from before a fresh start
    var rs = [rs0, _resetDate()].sort().pop(); if (rs){ store.set('bp-reset', rs); var hh = readHist(); Object.keys(hh).forEach(function(k){ hh[k] = _asArr(hh[k]).filter(function(e){ return e && e.d >= rs; }); if (!hh[k].length) delete hh[k]; }); writeHist(hh); }
    document.querySelectorAll('.exlog').forEach(function(x){ x.remove(); });
@@ -5840,15 +5847,18 @@ function _evPush(){
  fetch(url, { headers:_ghHead(c), cache:'no-store' }).then(function(r){ if (r.status === 404) return null; if (!r.ok) throw new Error('events ' + r.status); return r.json(); })
  .then(function(j){
   var loc = _evGet(key), seen = {}, all = [], add = function(e){ if (!e || !e.t || !e.k) return; var s = e.t + '|' + e.k + '|' + (e.id || ''); if (seen[s]) return; seen[s] = 1; all.push(e); };
-  loc.forEach(add);
-  if (j && j.content) _b64dec(j.content).split('\n').forEach(function(l){ if (l.trim()) try { add(JSON.parse(l)); } catch(e){} });
+  if (j && j.sha && !j.content && j.size > 0) throw new Error('events too big to read');   // never write over a file that could not be read
+  var rk = {}, bad = [], dk = function(e){ return e.k + '|' + (e.id || '') + '|' + ((e.v && e.v.d) || ''); };
+  if (j && j.content) _b64dec(j.content).split('\n').forEach(function(l){ if (!l.trim()) return; var e = null; try { e = JSON.parse(l); } catch(x){} if (e && e.t && e.k){ add(e); rk[dk(e)] = 1; } else bad.push(l); });
+  loc.forEach(function(e){ if (e && e.bf && rk[dk(e)] && !seen[e.t + '|' + e.k + '|' + (e.id || '')]) return; add(e); });   // a rebuilt line is dropped when the repo already holds that lift and day
   all.sort(function(a, b){ return a.t - b.t; });
-  if (all.length !== loc.length) try { localStorage.setItem(key, JSON.stringify(all)); } catch(e){}
-  var body = { message: 'events: ' + m, content: _b64enc(all.map(function(e){ return JSON.stringify(e); }).join('\n') + '\n') }; if (j && j.sha) body.sha = j.sha;
+  if (j) try { localStorage.setItem(key, JSON.stringify(all)); } catch(e){}
+  var body = { message: 'events: ' + m, content: _b64enc(all.map(function(e){ return JSON.stringify(e); }).concat(bad).join('\n') + '\n') }; if (j && j.sha) body.sha = j.sha;
   return fetch(url, { method:'PUT', headers:_ghHead(c), body: JSON.stringify(body) });
  }).then(function(r){ if (!r.ok) throw new Error('events ' + r.status);
+  try { localStorage.setItem('bp-ev-at', String(Date.now())); } catch(e){}
   var d2 = _evDirty(); if (d2[m] === mark){ delete d2[m]; try { localStorage.setItem('bp-ev-dirty', JSON.stringify(d2)); if (m < _evMonth(Date.now())) localStorage.removeItem(key); } catch(e){} }   // a finished month lives in the repo, not on the phone
-  _evBusy = 0; if (Object.keys(d2).length) setTimeout(_evPush, 1500);
+  _evBusy = 0; if (Object.keys(d2).length) setTimeout(_evPush, 1500); else if (typeof paintBackupNote === 'function') paintBackupNote();
  }).catch(function(){ _evBusy = 0; });   // never blocks or flags the main sync; the month stays marked and goes next time
 }
 // once: rebuild journal lines from the history already on the phone, so the sequence starts at the first logged session
@@ -6279,7 +6289,7 @@ function streamlineCards(){
     }
   });
 }
-_evBackfill(); _ev('open', null, APP_V);
+_evBackfill(); _ev('open', null, APP_V); _ev('tz', null, -new Date().getTimezoneOffset());
 _blockAuto(); applyWildcards(); applyBlock();
 paintWarmups();
 streamlineCards(); addFormLinks();
@@ -6461,7 +6471,7 @@ var PLAN_MIN = 45;
 var SLOT = {
  d1e1:'vpull', 'd1e-dip':'dip', d1e3:'hpull', 'd2e-serr':'serratus', 'd1-pullover':'latiso', d1e5:'rdelt', 'd5-erot':'cuff', 'd1e-curl':'bi', 'd5-tripush':'tri',
  'd2e-press':'chest', 'd1-incdb':'chest', 'd3-chin':'vpull', d2e1:'ohp', 'd3-sapd':'latuni', 'd3-seatpd':'latuni', d2e3:'tri', 'd3e-stir':'corerot', d2e2:'sdelt', 'd3-wrow':'hpull', 'd3-inccurl':'bi', 'd3-stcalf':'calf',
- 'd4b-legext':'quad', d3e7:'hamknee', 'd1-backext':'backext', 'd3e-abd':'gmed', 'd1-hiphike':'gmed', 'd1e-carry':'corelat', d2e6:'corerot', 'd4b-calf':'calf', 'd1-latraise':'sdelt',
+ 'd4b-legext':'quad', d3e7:'hamknee', 'd1-backext':'backext', 'd3e-abd':'gmed', 'd1-hiphike':'gmed', 'd1e-carry':'corelat', 'd1-ohpallof':'corelat', d2e6:'corerot', 'd4b-calf':'calf', 'd1-latraise':'sdelt',
  'd3-rdl':'hamhip', 'd3-abdlean':'gmed', d4b1:'glute', d3e3:'quad', 'd4b-legcurl':'hamknee', 'd3e-splank':'corelat', 'd2-kick':'glute', 'd2-sled':'cond', 'd3e-scalf':'calf'
 };
 var NO_RESCUE = { 'd3-rdl':1, d3e3:1 };   // spine-loaded, fixed-rep: they stay on their own day
@@ -6498,7 +6508,7 @@ function _cutTier(id, dayId){
  return 2;
 }
 var SHORT = { 'd5e-archer':'Muscle-up drills', d1e1:'Pull-ups', 'd1e-dip':'Dips', d1e3:'Machine row', 'd2e-serr':'Push-up plus', 'd1-pullover':'Pullover', d1e5:'Face pull', 'd1-latraise':'Dumbbell side raise', 'd5-erot':'External rotation', 'd1e-curl':'Curl', 'd5-tripush':'Pushdown',
- 'd5e-pistol':'Pistol drills', 'd4b-legext':'Leg extension', d3e7:'Nordic curl', 'd1-backext':'Back extension', 'd3e-abd':'Hip abductor', 'd1-adduct':'Hip adductor', 'd1-hiphike':'Hip hike', 'd1e-carry':'Anti-lean hold', d2e6:'Pallof press', 'd4b-calf':'Calf raise', 'd1-tib':'Shin raise',
+ 'd5e-pistol':'Pistol drills', 'd4b-legext':'Leg extension', d3e7:'Nordic curl', 'd1-backext':'Back extension', 'd3e-abd':'Hip abductor', 'd1-adduct':'Hip adductor', 'd1-hiphike':'Hip hike', 'd1e-carry':'Anti-lean hold', 'd1-ohpallof':'Overhead Pallof', d2e6:'Pallof press', 'd4b-calf':'Calf raise', 'd1-tib':'Shin raise',
  d5e1:'Handstand drills', 'd2e-press':'Chest press machine', 'd1-incdb':'Incline dumbbell press', 'd3-chin':'Chin-ups', d2e1:'Pike push-up', 'd3-sapd':'1-arm pulldown', 'd3-seatpd':'Seated pulldown', d2e3:'Overhead triceps', 'd3e-stir':'Stir the pot', d2e2:'Cable side raise', 'd3-wrow':'Wide cable row', 'd3-inccurl':'Incline curl',
  'd3-rdl':'RDL', 'd3-abdlean':'Leaning abductor', d4b1:'Hip thrust', d3e3:'Split squat', 'd4b-legcurl':'Leg curl', 'd3e-splank':'Copenhagen plank', 'd2-kick':'Glute kickback', 'd2-sled':'Treadmill drag', 'd3-stcalf':'Calf press', 'd3e-scalf':'Seated calf', 'd2-tib':'Shin raise',
  'd6-hs':'Handstand', 'd6-crow':'Crow', 'd6-plank':'Plank taps', 'd6-spin':'Bike' };
@@ -6898,7 +6908,7 @@ function _paintAddBoxes(){
   var list = sec.querySelector('.exlist'); if (!list || !DAY_NAME[sec.id]) return;
   var box = sec.querySelector('.addex');
   if (!box){ box = document.createElement('div'); box.className = 'addex';
-   box.innerHTML = '<div class="ax-more" hidden></div><div class="ax-sug" hidden></div><input class="ax-q" type="search" placeholder="Add a lift…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search for a lift to add to today"><div class="ax-res" role="list"></div><p class="ax-hint">Own lift? Type it and add.</p>';
+   box.innerHTML = '<div class="ax-more" hidden></div><div class="ax-sug" hidden></div><input class="ax-q" type="search" name="lift" placeholder="Add a lift…" autocomplete="off" data-1p-ignore data-lpignore="true" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search for a lift to add to today"><div class="ax-res" role="list"></div><p class="ax-hint">Own lift? Type it and add.</p>';
    list.insertAdjacentElement('afterend', box);
    var q = box.querySelector('.ax-q');
    q.addEventListener('input', function(){ _axSearch(box); });
